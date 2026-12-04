@@ -7,9 +7,9 @@
 /**
  * 
  */
-class BOXFIGHTING2_API UI
+class BOXFIGHTING2_API BoxFighting2UI
 {
 public:
-	UI();
-	~UI();
+	BoxFighting2UI();
+	~BoxFighting2UI();
 };
