@@ -14,4 +14,5 @@ class BOXFIGHTING2_API AFightingGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 	
+	AFightingGameMode();
 };

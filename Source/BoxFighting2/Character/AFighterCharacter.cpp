@@ -2,13 +2,23 @@
 
 
 #include "Character/AFighterCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 // Sets default values
 AAFighterCharacter::AAFighterCharacter()
 {
- 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+ 	PrimaryActorTick.bCanEverTick = false;
 
+	// キャラの移動設定
+	GetCharacterMovement()->MaxWalkSpeed = 600.0f;
+	// ジャンプ設定
+	GetCharacterMovement()->JumpZVelocity = 600.0f;
+	
+	// 重力設定
+	GetCharacterMovement()->GravityScale = 1.0f;
+
+	// キャラクターの回転を移動方向に適用しない
+	bUseControllerRotationYaw = false;
 }
 
 // Called when the game starts or when spawned
@@ -16,6 +26,16 @@ void AAFighterCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
+}
+
+void AAFighterCharacter::Move(const FVector2D& Input)
+{
+	AddMovementInput(GetActorRightVector(), Input.X);
+}
+
+void AAFighterCharacter::JumpStart()
+{
+	Jump();
 }
 
 // Called every frame

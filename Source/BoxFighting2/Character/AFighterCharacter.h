@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "AFighterCharacter.generated.h"
 
+/// @brief 実際にキャラクターを動かす部分
 UCLASS()
 class BOXFIGHTING2_API AAFighterCharacter : public ACharacter
 {
@@ -20,6 +21,14 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
+
+	/// @brief 移動処理
+	/// @param Input 入力
+	void Move(const FVector2D& Input);
+
+	/// @brief ジャンプ
+	void JumpStart();
+
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 

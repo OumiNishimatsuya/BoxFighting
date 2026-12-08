@@ -3,3 +3,7 @@
 
 #include "GameMode/FightingGameMode.h"
 
+AFightingGameMode::AFightingGameMode()
+{
+	PlayerControllerClass = AFightingGameMode::StaticClass();
+}
