@@ -19,7 +19,11 @@ class BOXFIGHTING2_API AFighterPlayerController : public APlayerController
 	GENERATED_BODY()
 	
 protected:
+	AFighterPlayerController();
+
 	virtual void SetupInputComponent() override;
+
+	virtual void BeginPlay() override;
 
 	void Move(const FInputActionValue& Value);
 	void Jump();
