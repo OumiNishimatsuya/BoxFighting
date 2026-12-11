@@ -7,6 +7,7 @@
 #include "InputActionValue.h"
 
 class UInputAction;
+class UInputMappingContext;
 
 #include "FighterPlayerController.generated.h"
 
@@ -19,7 +20,11 @@ class BOXFIGHTING2_API AFighterPlayerController : public APlayerController
 	GENERATED_BODY()
 	
 protected:
+	AFighterPlayerController();
+
 	virtual void SetupInputComponent() override;
+
+	virtual void BeginPlay() override;
 
 	void Move(const FInputActionValue& Value);
 	void Jump();
@@ -27,4 +32,13 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> MoveAction;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> JumpAction;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> AttackAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputMappingContext> DefaultMappingContext;
 };

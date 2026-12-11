@@ -29,6 +29,9 @@ public:
 	/// @brief ジャンプ
 	void JumpStart();
 
+	/// @brief 攻撃
+	void AttackStart();
+
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 

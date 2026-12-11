@@ -30,12 +30,25 @@ void AAFighterCharacter::BeginPlay()
 
 void AAFighterCharacter::Move(const FVector2D& Input)
 {
+	UE_LOG(
+		LogTemp,
+		Warning,
+		TEXT("Character Move: X=%f Y=%f"),
+		Input.X,
+		Input.Y
+	);
+
 	AddMovementInput(GetActorRightVector(), Input.X);
 }
 
 void AAFighterCharacter::JumpStart()
 {
 	Jump();
+}
+
+void AAFighterCharacter::AttackStart()
+{
+	UE_LOG(LogTemp, Warning, TEXT("ATTACK CALLED"));
 }
 
 // Called every frame
