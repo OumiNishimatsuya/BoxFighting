@@ -46,6 +46,11 @@ void AAFighterCharacter::JumpStart()
 	Jump();
 }
 
+void AAFighterCharacter::AttackStart()
+{
+	UE_LOG(LogTemp, Warning, TEXT("ATTACK CALLED"));
+}
+
 // Called every frame
 void AAFighterCharacter::Tick(float DeltaTime)
 {

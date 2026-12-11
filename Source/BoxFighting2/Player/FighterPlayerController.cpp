@@ -60,6 +60,12 @@ void AFighterPlayerController::SetupInputComponent()
         this,
         &AFighterPlayerController::Jump
     );
+    EnhancedInput->BindAction(
+        AttackAction,
+        ETriggerEvent::Triggered,
+        this,
+        &AFighterPlayerController::Attack
+    );
 }
 
 void AFighterPlayerController::BeginPlay()
@@ -114,5 +120,5 @@ void AFighterPlayerController::Attack()
         return;  // キャラクター見つからないので無視
     }
 
-    //pCharacter->Attack();
+    pCharacter->AttackStart();
 }
