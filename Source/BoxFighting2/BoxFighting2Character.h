@@ -5,7 +5,6 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
-#include "BoxFighting2Character.generated.h"
 
 class USpringArmComponent;
 class UCameraComponent;
@@ -13,6 +12,8 @@ class UInputAction;
 struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
+
+#include "BoxFighting2Character.generated.h"
 
 /**
  *  A simple player-controllable third person character

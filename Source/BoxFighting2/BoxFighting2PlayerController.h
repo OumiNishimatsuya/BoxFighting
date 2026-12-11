@@ -4,11 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
-#include "BoxFighting2PlayerController.generated.h"
 
 class UInputMappingContext;
 class UUserWidget;
 
+#include "BoxFighting2PlayerController.generated.h"
 /**
  *  Basic PlayerController class for a third person game
  *  Manages input mappings

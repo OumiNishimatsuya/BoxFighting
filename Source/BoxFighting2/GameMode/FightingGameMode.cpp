@@ -5,5 +5,5 @@
 
 AFightingGameMode::AFightingGameMode()
 {
-	PlayerControllerClass = AFightingGameMode::StaticClass();
+	//PlayerControllerClass = AFightingGameMode::StaticClass();
 }

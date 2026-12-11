@@ -10,7 +10,7 @@
 void AFighterPlayerController::SetupInputComponent()
 {
 	//Super::SetupInputComponent();
-	__super::SetupInputComponent();
+	Super::SetupInputComponent();
 
 	UEnhancedInputComponent* pEnhancedInput = Cast<UEnhancedInputComponent>(InputComponent);
 
