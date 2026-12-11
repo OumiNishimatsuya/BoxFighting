@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
 #include "../Character/AFighterCharacter.h"
+#include "InputMappingContext.h"
 #include "EnhancedInputSubsystems.h"
 
 AFighterPlayerController::AFighterPlayerController()
@@ -59,28 +60,16 @@ void AFighterPlayerController::BeginPlay()
 {
     Super::BeginPlay();
 
-    UE_LOG(LogTemp, Warning, TEXT("★ AFighterPlayerController BeginPlay ★"));
-
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1,
-            5.0f,
-            FColor::Green,
-            TEXT("Controller BeginPlay!")
-        );
-    }
-
-    /*ULocalPlayer* LocalPlayer = GetLocalPlayer();
+    ULocalPlayer* LocalPlayer = GetLocalPlayer();
     if (!LocalPlayer) return;
 
     UEnhancedInputLocalPlayerSubsystem* Subsystem =
         LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>();
 
-    if (Subsystem)
+    if (Subsystem && DefaultMappingContext)
     {
-        Subsystem->AddMappingContext(IMC_Default, 0);
-    }*/
+        Subsystem->AddMappingContext(DefaultMappingContext, 0);
+    }
 }
 
 void AFighterPlayerController::Move(const FInputActionValue& Value)

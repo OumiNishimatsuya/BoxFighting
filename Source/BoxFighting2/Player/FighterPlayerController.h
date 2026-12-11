@@ -7,6 +7,7 @@
 #include "InputActionValue.h"
 
 class UInputAction;
+class UInputMappingContext;
 
 #include "FighterPlayerController.generated.h"
 
@@ -31,4 +32,7 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> MoveAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputMappingContext> DefaultMappingContext;
 };
