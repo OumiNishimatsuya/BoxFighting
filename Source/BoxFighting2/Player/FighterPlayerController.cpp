@@ -54,6 +54,12 @@ void AFighterPlayerController::SetupInputComponent()
         this,
         &AFighterPlayerController::Move
     );
+    EnhancedInput->BindAction(
+        JumpAction,
+        ETriggerEvent::Triggered,
+        this,
+        &AFighterPlayerController::Jump
+    );
 }
 
 void AFighterPlayerController::BeginPlay()
@@ -77,41 +83,36 @@ void AFighterPlayerController::Move(const FInputActionValue& Value)
     // 入力値
     const FVector2D Input = Value.Get<FVector2D>();
 
-    UE_LOG(
-        LogTemp,
-        Warning,
-        TEXT("★ Move Called! X=%f Y=%f ★"),
-        Input.X,
-        Input.Y
-    );
-
 	AAFighterCharacter* pCharacter = Cast<AAFighterCharacter>(GetPawn());
 	if (!pCharacter)
 	{
+        UE_LOG(LogTemp, Error, TEXT("FighterCharacter is nullptr"));
 		return;  // キャラクター見つからないので無視
 	}
-
-    UE_LOG(
-        LogTemp,
-        Warning,
-        TEXT("Move Input: X=%f Y=%f"),
-        Input.X,
-        Input.Y
-    );
-
-    if (!pCharacter)
-    {
-        UE_LOG(LogTemp, Error, TEXT("FighterCharacter is nullptr"));
-        return;
-    }
 
     pCharacter->Move(Input);
 }
 
 void AFighterPlayerController::Jump()
 {
+    AAFighterCharacter* pCharacter = Cast<AAFighterCharacter>(GetPawn());
+    if (!pCharacter)
+    {
+        UE_LOG(LogTemp, Error, TEXT("FighterCharacter is nullptr"));
+        return;  // キャラクター見つからないので無視
+    }
+
+    pCharacter->JumpStart();
 }
 
 void AFighterPlayerController::Attack()
 {
+    AAFighterCharacter* pCharacter = Cast<AAFighterCharacter>(GetPawn());
+    if (!pCharacter)
+    {
+        UE_LOG(LogTemp, Error, TEXT("FighterCharacter is nullptr"));
+        return;  // キャラクター見つからないので無視
+    }
+
+    //pCharacter->Attack();
 }
