@@ -44,6 +44,12 @@ void AFighterPlayerController::SetupInputComponent()
         &AFighterPlayerController::Move
     );
     EnhancedInput->BindAction(
+        MoveAction,
+        ETriggerEvent::Completed,
+        this,
+        &AFighterPlayerController::MoveEnd
+    );
+    EnhancedInput->BindAction(
         JumpAction,
         ETriggerEvent::Triggered,
         this,
@@ -73,6 +79,11 @@ void AFighterPlayerController::BeginPlay()
     }
 }
 
+//void AFighterPlayerController::Tick(float deltaTime)
+//{
+//    UE_LOG(LogTemp, Error, TEXT("Func you %3.2f"), deltaTime);
+//}
+
 void AFighterPlayerController::Move(const FInputActionValue& Value)
 {
     // 入力値
@@ -88,6 +99,11 @@ void AFighterPlayerController::Move(const FInputActionValue& Value)
     pCharacter->Move(Input);
 
     pressedDown = (Input.Y < -0.5f);
+}
+
+void AFighterPlayerController::MoveEnd(const FInputActionValue& Value)
+{
+    pressedDown = false;
 }
 
 void AFighterPlayerController::Jump()
@@ -114,6 +130,7 @@ void AFighterPlayerController::Attack()
     if (pressedDown)
     {
         pCharacter->AttackStart(EAttackType::Kick);
+        pressedDown = false;
     }
     else
     {

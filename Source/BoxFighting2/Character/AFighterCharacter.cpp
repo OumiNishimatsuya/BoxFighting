@@ -49,7 +49,7 @@ void AAFighterCharacter::AttackStart(EAttackType Type)
 		return;  // コンバットコンポーネント持っていないなら無視
 	}
 
-	CombatComponent->Aattack(Type);
+	CombatComponent->Attack(Type);
 }
 
 // Called every frame

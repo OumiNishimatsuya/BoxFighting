@@ -25,8 +25,10 @@ protected:
 	virtual void SetupInputComponent() override;
 
 	virtual void BeginPlay() override;
+	//virtual void Tick(float deltaTime) override;
 
 	void Move(const FInputActionValue& Value);
+	void MoveEnd(const FInputActionValue& Value);
 	void Jump();
 	void Attack();
 

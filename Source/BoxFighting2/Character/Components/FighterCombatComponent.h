@@ -5,8 +5,10 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Combat/AttackTypes.h"
-#include "FighterCombatComponent.generated.h"
 
+class UFighterAttackData;
+
+#include "FighterCombatComponent.generated.h"
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class BOXFIGHTING2_API UFighterCombatComponent : public UActorComponent
@@ -19,7 +21,7 @@ public:
 
 	/// @brief 攻撃！
 	/// @param Type 攻撃の種類
-	void Aattack(EAttackType Type);
+	void Attack(EAttackType Type);
 
 protected:
 	// Called when the game starts
@@ -29,5 +31,9 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-		
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UFighterAttackData> PunchAttackData;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UFighterAttackData> KickAttackData;
 };
