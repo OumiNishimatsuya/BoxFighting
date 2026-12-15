@@ -46,9 +46,22 @@ void AAFighterCharacter::JumpStart()
 	Jump();
 }
 
-void AAFighterCharacter::AttackStart()
+void AAFighterCharacter::AttackStart(EAttackType Type)
 {
-	UE_LOG(LogTemp, Warning, TEXT("ATTACK CALLED"));
+	switch (Type)
+	{
+	case EAttackType::Punch:
+		UE_LOG(LogTemp, Warning, TEXT("パンチ！"));
+		break;
+	case EAttackType::None:
+		UE_LOG(LogTemp, Warning, TEXT("無し！"));
+		break;
+	case EAttackType::Kick:
+		UE_LOG(LogTemp, Warning, TEXT("キック！"));
+		break;
+	default:
+		break;
+	}
 }
 
 // Called every frame

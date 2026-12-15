@@ -4,7 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Combat/AttackTypes.h"
+
 #include "AFighterCharacter.generated.h"
+
 
 /// @brief 実際にキャラクターを動かす部分
 UCLASS()
@@ -30,7 +33,7 @@ public:
 	void JumpStart();
 
 	/// @brief 攻撃
-	void AttackStart();
+	void AttackStart(EAttackType Type);
 
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

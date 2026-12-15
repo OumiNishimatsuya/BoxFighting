@@ -120,5 +120,5 @@ void AFighterPlayerController::Attack()
         return;  // キャラクター見つからないので無視
     }
 
-    pCharacter->AttackStart();
+    pCharacter->AttackStart(EAttackType::Punch);
 }
