@@ -86,6 +86,8 @@ void AFighterPlayerController::Move(const FInputActionValue& Value)
 	}
 
     pCharacter->Move(Input);
+
+    pressedDown = (Input.Y < -0.5f);
 }
 
 void AFighterPlayerController::Jump()
@@ -109,5 +111,12 @@ void AFighterPlayerController::Attack()
         return;  // キャラクター見つからないので無視
     }
 
-    pCharacter->AttackStart(EAttackType::Punch);
+    if (pressedDown)
+    {
+        pCharacter->AttackStart(EAttackType::Punch);
+    }
+    else
+    {
+        pCharacter->AttackStart(EAttackType::Kick);
+    }
 }

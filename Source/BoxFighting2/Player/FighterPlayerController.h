@@ -41,4 +41,7 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;
+
+private:
+	bool pressedDown{};  /// 下方向への入力が入っているか true / false
 };
