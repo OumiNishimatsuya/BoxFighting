@@ -10,18 +10,7 @@
 #include "EnhancedInputSubsystems.h"
 
 AFighterPlayerController::AFighterPlayerController()
-{
-    UE_LOG(LogTemp, Warning, TEXT("★ AFighterPlayerController Constructor ★"));
-
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1,
-            10.0f,
-            FColor::Red,
-            TEXT("Controller Constructor!")
-        );
-    }
+{   
 }
 
 void AFighterPlayerController::SetupInputComponent()
