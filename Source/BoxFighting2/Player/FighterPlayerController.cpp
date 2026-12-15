@@ -51,7 +51,7 @@ void AFighterPlayerController::SetupInputComponent()
     );
     EnhancedInput->BindAction(
         AttackAction,
-        ETriggerEvent::Triggered,
+        ETriggerEvent::Completed,
         this,
         &AFighterPlayerController::Attack
     );
@@ -113,10 +113,10 @@ void AFighterPlayerController::Attack()
 
     if (pressedDown)
     {
-        pCharacter->AttackStart(EAttackType::Punch);
+        pCharacter->AttackStart(EAttackType::Kick);
     }
     else
     {
-        pCharacter->AttackStart(EAttackType::Kick);
+        pCharacter->AttackStart(EAttackType::Punch);
     }
 }

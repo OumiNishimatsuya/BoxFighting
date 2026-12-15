@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "Combat/AttackTypes.h"
 
+class UFighterCombatComponent;
+
 #include "AFighterCharacter.generated.h"
 
 
@@ -41,4 +43,6 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UFighterCombatComponent> CombatComponent;
 };

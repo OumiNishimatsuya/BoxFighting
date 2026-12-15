@@ -13,6 +13,23 @@ UFighterCombatComponent::UFighterCombatComponent()
 	// ...
 }
 
+void UFighterCombatComponent::Aattack(EAttackType Type)
+{
+	switch (Type)
+	{
+	case EAttackType::Punch:
+		UE_LOG(LogTemp, Warning, TEXT("パンチ！"));
+		break;
+	case EAttackType::Kick:
+		UE_LOG(LogTemp, Warning, TEXT("キック！"));
+		break;
+	case EAttackType::None:
+	default:
+		UE_LOG(LogTemp, Warning, TEXT("無し！"));
+		break;
+	}
+}
+
 
 // Called when the game starts
 void UFighterCombatComponent::BeginPlay()

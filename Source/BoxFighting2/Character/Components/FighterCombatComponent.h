@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Combat/AttackTypes.h"
 #include "FighterCombatComponent.generated.h"
 
 
@@ -15,6 +16,10 @@ class BOXFIGHTING2_API UFighterCombatComponent : public UActorComponent
 public:	
 	// Sets default values for this component's properties
 	UFighterCombatComponent();
+
+	/// @brief 攻撃！
+	/// @param Type 攻撃の種類
+	void Aattack(EAttackType Type);
 
 protected:
 	// Called when the game starts
