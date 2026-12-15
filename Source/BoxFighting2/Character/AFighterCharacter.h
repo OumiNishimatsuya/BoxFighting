@@ -4,7 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Combat/AttackTypes.h"
+
+class UFighterCombatComponent;
+
 #include "AFighterCharacter.generated.h"
+
 
 /// @brief 実際にキャラクターを動かす部分
 UCLASS()
@@ -30,7 +35,7 @@ public:
 	void JumpStart();
 
 	/// @brief 攻撃
-	void AttackStart();
+	void AttackStart(EAttackType Type);
 
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
@@ -38,4 +43,6 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UFighterCombatComponent> CombatComponent;
 };

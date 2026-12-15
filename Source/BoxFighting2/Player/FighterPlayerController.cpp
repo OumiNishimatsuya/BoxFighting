@@ -10,18 +10,7 @@
 #include "EnhancedInputSubsystems.h"
 
 AFighterPlayerController::AFighterPlayerController()
-{
-    UE_LOG(LogTemp, Warning, TEXT("★ AFighterPlayerController Constructor ★"));
-
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1,
-            10.0f,
-            FColor::Red,
-            TEXT("Controller Constructor!")
-        );
-    }
+{   
 }
 
 void AFighterPlayerController::SetupInputComponent()
@@ -55,6 +44,12 @@ void AFighterPlayerController::SetupInputComponent()
         &AFighterPlayerController::Move
     );
     EnhancedInput->BindAction(
+        MoveAction,
+        ETriggerEvent::Completed,
+        this,
+        &AFighterPlayerController::MoveEnd
+    );
+    EnhancedInput->BindAction(
         JumpAction,
         ETriggerEvent::Triggered,
         this,
@@ -62,7 +57,7 @@ void AFighterPlayerController::SetupInputComponent()
     );
     EnhancedInput->BindAction(
         AttackAction,
-        ETriggerEvent::Triggered,
+        ETriggerEvent::Completed,
         this,
         &AFighterPlayerController::Attack
     );
@@ -84,6 +79,11 @@ void AFighterPlayerController::BeginPlay()
     }
 }
 
+//void AFighterPlayerController::Tick(float deltaTime)
+//{
+//    UE_LOG(LogTemp, Error, TEXT("Func you %3.2f"), deltaTime);
+//}
+
 void AFighterPlayerController::Move(const FInputActionValue& Value)
 {
     // 入力値
@@ -97,6 +97,13 @@ void AFighterPlayerController::Move(const FInputActionValue& Value)
 	}
 
     pCharacter->Move(Input);
+
+    pressedDown = (Input.Y < -0.5f);
+}
+
+void AFighterPlayerController::MoveEnd(const FInputActionValue& Value)
+{
+    pressedDown = false;
 }
 
 void AFighterPlayerController::Jump()
@@ -120,5 +127,13 @@ void AFighterPlayerController::Attack()
         return;  // キャラクター見つからないので無視
     }
 
-    pCharacter->AttackStart();
+    if (pressedDown)
+    {
+        pCharacter->AttackStart(EAttackType::Kick);
+        pressedDown = false;
+    }
+    else
+    {
+        pCharacter->AttackStart(EAttackType::Punch);
+    }
 }

@@ -2,6 +2,7 @@
 
 
 #include "Character/Components/FighterCombatComponent.h"
+#include "Data/FighterAttackData.h"
 
 // Sets default values for this component's properties
 UFighterCombatComponent::UFighterCombatComponent()
@@ -11,6 +12,37 @@ UFighterCombatComponent::UFighterCombatComponent()
 	PrimaryComponentTick.bCanEverTick = true;
 
 	// ...
+}
+
+void UFighterCombatComponent::Attack(EAttackType Type)
+{
+	UFighterAttackData* pAttackData = nullptr;
+
+	switch (Type)
+	{
+	case EAttackType::Punch:
+		pAttackData = PunchAttackData;
+		break;
+	case EAttackType::Kick:
+		pAttackData = KickAttackData;
+		break;
+	case EAttackType::None:
+	default:
+		return;
+	}
+
+	if (!pAttackData)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("AttackData is nullptr dayo!"));
+		return;
+	}
+
+	UE_LOG(LogTemp, Warning,
+		TEXT("Damage: %d / Startup: %d / Active: %d / Recovery: %d"),
+		pAttackData->Damage,
+		pAttackData->StartupFrames,
+		pAttackData->ActiveFrames,
+		pAttackData->RecoveryFrames);
 }
 
 

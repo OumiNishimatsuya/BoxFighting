@@ -25,8 +25,10 @@ protected:
 	virtual void SetupInputComponent() override;
 
 	virtual void BeginPlay() override;
+	//virtual void Tick(float deltaTime) override;
 
 	void Move(const FInputActionValue& Value);
+	void MoveEnd(const FInputActionValue& Value);
 	void Jump();
 	void Attack();
 
@@ -41,4 +43,7 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;
+
+private:
+	bool pressedDown{};  /// 下方向への入力が入っているか true / false
 };

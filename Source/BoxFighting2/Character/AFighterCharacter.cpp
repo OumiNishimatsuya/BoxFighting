@@ -3,6 +3,7 @@
 
 #include "Character/AFighterCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Components/FighterCombatComponent.h"
 
 // Sets default values
 AAFighterCharacter::AAFighterCharacter()
@@ -19,6 +20,9 @@ AAFighterCharacter::AAFighterCharacter()
 
 	// キャラクターの回転を移動方向に適用しない
 	bUseControllerRotationYaw = false;
+
+	// コンバットコンポ―ネントを追加
+	CombatComponent = CreateDefaultSubobject< UFighterCombatComponent>(TEXT("CombatComponent"));
 }
 
 // Called when the game starts or when spawned
@@ -30,14 +34,6 @@ void AAFighterCharacter::BeginPlay()
 
 void AAFighterCharacter::Move(const FVector2D& Input)
 {
-	UE_LOG(
-		LogTemp,
-		Warning,
-		TEXT("Character Move: X=%f Y=%f"),
-		Input.X,
-		Input.Y
-	);
-
 	AddMovementInput(GetActorRightVector(), Input.X);
 }
 
@@ -46,9 +42,14 @@ void AAFighterCharacter::JumpStart()
 	Jump();
 }
 
-void AAFighterCharacter::AttackStart()
+void AAFighterCharacter::AttackStart(EAttackType Type)
 {
-	UE_LOG(LogTemp, Warning, TEXT("ATTACK CALLED"));
+	if (!CombatComponent)
+	{
+		return;  // コンバットコンポーネント持っていないなら無視
+	}
+
+	CombatComponent->Attack(Type);
 }
 
 // Called every frame
