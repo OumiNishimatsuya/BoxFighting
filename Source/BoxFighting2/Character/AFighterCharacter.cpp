@@ -30,14 +30,6 @@ void AAFighterCharacter::BeginPlay()
 
 void AAFighterCharacter::Move(const FVector2D& Input)
 {
-	UE_LOG(
-		LogTemp,
-		Warning,
-		TEXT("Character Move: X=%f Y=%f"),
-		Input.X,
-		Input.Y
-	);
-
 	AddMovementInput(GetActorRightVector(), Input.X);
 }
 
