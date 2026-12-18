@@ -131,6 +131,7 @@ void AFighterPlayerController::Attack()
     {
         pCharacter->AttackStart(EAttackType::Kick);
         pressedDown = false;
+
     }
     else
     {
