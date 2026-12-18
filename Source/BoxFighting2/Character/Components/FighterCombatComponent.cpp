@@ -3,6 +3,8 @@
 
 #include "Character/Components/FighterCombatComponent.h"
 #include "Data/FighterAttackData.h"
+#include "../AFighterCharacter.h"
+#include "Components/BoxComponent.h"
 
 // Sets default values for this component's properties
 UFighterCombatComponent::UFighterCombatComponent()
@@ -37,12 +39,51 @@ void UFighterCombatComponent::Attack(EAttackType Type)
 		return;
 	}
 
+	UWorld* pWorld = GetWorld();
+	if (!pWorld)
+	{
+		return;
+	}
+
+	const float StartupTime = pAttackData->StartupFrames / 60.0f;
+	const float ActiveTime = pAttackData->ActiveFrames / 60.0f;
+
+	// 攻撃を登録
+	pWorld->GetTimerManager().SetTimer(
+		StartupTimerHandle,
+		this,
+		&UFighterCombatComponent::EnabledHitBox,
+		StartupTime,
+		false);
+	pWorld->GetTimerManager().SetTimer(
+		ActionTimerHandle,
+		this,
+		&UFighterCombatComponent::DisableHitBox,
+		StartupTime + ActiveTime,
+		false);
+
 	UE_LOG(LogTemp, Warning,
 		TEXT("Damage: %d / Startup: %d / Active: %d / Recovery: %d"),
 		pAttackData->Damage,
 		pAttackData->StartupFrames,
 		pAttackData->ActiveFrames,
 		pAttackData->RecoveryFrames);
+}
+
+void UFighterCombatComponent::EnabledHitBox()
+{
+	if (UBoxComponent* pHitBox = GetOwnerHitbox())
+	{
+		pHitBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	}
+}
+
+void UFighterCombatComponent::DisableHitBox()
+{
+	if (UBoxComponent* pHitBox = GetOwnerHitbox())
+	{
+		pHitBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
 }
 
 
@@ -55,6 +96,17 @@ void UFighterCombatComponent::BeginPlay()
 	
 }
 
+UBoxComponent* UFighterCombatComponent::GetOwnerHitbox() const
+{
+	AAFighterCharacter* pCharacter = Cast<AAFighterCharacter>(GetOwner());
+
+	if (!pCharacter)
+	{
+		return nullptr;  // キャラクター取得できん
+	}
+
+	return pCharacter->AttackHitbox;
+}
 
 // Called every frame
 void UFighterCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
