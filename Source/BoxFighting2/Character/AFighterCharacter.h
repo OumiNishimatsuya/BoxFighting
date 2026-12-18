@@ -7,6 +7,7 @@
 #include "Combat/AttackTypes.h"
 
 class UFighterCombatComponent;
+class UBoxComponent;
 
 #include "AFighterCharacter.generated.h"
 
@@ -24,6 +25,15 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
+	UFUNCTION()
+	void OnAttackHitboxBeginOvelap(
+		UPrimitiveComponent* pOverlappedComponent,
+		AActor* pOtherActor,
+		UPrimitiveComponent* pOtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult);
 
 public:	
 
@@ -45,4 +55,10 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
 	TObjectPtr<UFighterCombatComponent> CombatComponent;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UBoxComponent> AttackHitbox;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UBoxComponent> Hurtbox;
 };
