@@ -15,6 +15,8 @@ class BOXFIGHTING2_API ABoxFightingCamera : public ACameraActor
 	GENERATED_BODY()
 public:
 	ABoxFightingCamera();
+	UPROPERTY(EditAnywhere)
+	int32 Distance = 5;
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
