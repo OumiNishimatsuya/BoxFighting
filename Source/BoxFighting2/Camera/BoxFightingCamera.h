@@ -13,6 +13,10 @@ UCLASS()
 class BOXFIGHTING2_API ABoxFightingCamera : public ACameraActor
 {
 	GENERATED_BODY()
+public:
+	ABoxFightingCamera();
 protected:
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaTime) override;
+	void UpdateCamera(ACharacter* LocalCharacter1P, ACharacter* LocalCharacter2P);
 };
