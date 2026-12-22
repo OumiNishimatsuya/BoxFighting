@@ -29,6 +29,10 @@ public:
 	/// @brief ヒットボックスを無効か
 	void DisableHitBox();
 
+	/// @brief 攻撃した敵を登録する処理
+	/// @param pTarget 
+	/// @return 
+	bool RegisterHit(AActor* pTarget);
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -47,6 +51,8 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
 	TObjectPtr<UFighterAttackData> KickAttackData;
+
+	TSet<TWeakObjectPtr<AActor>> HitActors;  ///< 攻撃中に命中したアクターを記録
 
 private:
 	FTimerHandle StartupTimerHandle{};

@@ -16,6 +16,8 @@ UFighterCombatComponent::UFighterCombatComponent()
 
 void UFighterCombatComponent::Attack(EAttackType Type)
 {
+	HitActors.Empty();
+
 	UFighterAttackData* pAttackData = nullptr;
 
 	switch (Type)
@@ -84,6 +86,23 @@ void UFighterCombatComponent::DisableHitBox()
 	}
 }
 
+
+bool UFighterCombatComponent::RegisterHit(AActor* pTarget)
+{
+	if (!pTarget)
+	{
+		return false;
+	}
+
+	if (HitActors.Contains(pTarget))
+	{
+		return false;  // 既に含まれる
+	}
+
+	HitActors.Add(pTarget);
+
+	return true;
+}
 
 // Called when the game starts
 void UFighterCombatComponent::BeginPlay()

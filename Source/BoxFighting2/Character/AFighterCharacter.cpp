@@ -147,7 +147,11 @@ void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlap
 		return;  // 当たり判定のコンポーネント所有者が不一致！！
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("こうげきがめいちゅうした!!"));
+	// 最初の1回だけ
+	if (CombatComponent && CombatComponent->RegisterHit(pEnemy))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("こうげきがめいちゅうした!!"));
+	}
 }
 
 void AAFighterCharacter::Move(const FVector2D& Input)
