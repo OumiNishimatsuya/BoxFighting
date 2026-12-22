@@ -7,6 +7,7 @@
 #include "Combat/AttackTypes.h"
 
 class UFighterAttackData;
+class UBoxComponent;
 
 #include "FighterCombatComponent.generated.h"
 
@@ -23,9 +24,23 @@ public:
 	/// @param Type 攻撃の種類
 	void Attack(EAttackType Type);
 
+	/// @brief ヒットボックスを有効化
+	void EnabledHitBox();
+	/// @brief ヒットボックスを無効か
+	void DisableHitBox();
+
+	/// @brief 攻撃した敵を登録する処理
+	/// @param pTarget 
+	/// @return 
+	bool RegisterHit(AActor* pTarget);
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
+
+private:
+	/// @brief キャラクターのヒットボックス取得
+	/// @return 
+	UBoxComponent* GetOwnerHitbox() const;
 
 public:	
 	// Called every frame
@@ -36,4 +51,10 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
 	TObjectPtr<UFighterAttackData> KickAttackData;
+
+	TSet<TWeakObjectPtr<AActor>> HitActors;  ///< 攻撃中に命中したアクターを記録
+
+private:
+	FTimerHandle StartupTimerHandle{};
+	FTimerHandle ActionTimerHandle{};
 };
