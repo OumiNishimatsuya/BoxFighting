@@ -5,12 +5,11 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/FighterCombatComponent.h"
 #include "Components/BoxComponent.h"
+#include "DrawDebugHelpers.h"
 
 // Sets default values
 AAFighterCharacter::AAFighterCharacter()
 {
- 	PrimaryActorTick.bCanEverTick = false;
-
 	// キャラの移動設定
 	GetCharacterMovement()->MaxWalkSpeed = 600.0f;
 	// ジャンプ設定
@@ -23,45 +22,52 @@ AAFighterCharacter::AAFighterCharacter()
 	bUseControllerRotationYaw = false;
 
 	// コンバットコンポ―ネントを追加
-	CombatComponent = CreateDefaultSubobject< UFighterCombatComponent>(TEXT("CombatComponent"));
+	CombatComponent = CreateDefaultSubobject<UFighterCombatComponent>(TEXT("CombatComponent"));
 
 	// 攻撃判定
-	AttackHitbox = CreateDefaultSubobject<UBoxComponent>(
-		TEXT("AttackHitbox")
-	);
+	AttackHitbox = CreateDefaultSubobject<UBoxComponent>(TEXT("AttackHitbox"));
 
 	AttackHitbox->SetupAttachment(GetRootComponent());
 	AttackHitbox->SetBoxExtent(FVector(30.f, 30.f, 30.f));
 
-	AttackHitbox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	AttackHitbox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	/*
 	AttackHitbox->SetCollisionObjectType(ECC_GameTraceChannel1);
 	AttackHitbox->SetCollisionResponseToAllChannels(ECR_Ignore);
 
 	AttackHitbox->SetCollisionResponseToChannel(
 		ECC_GameTraceChannel2,
 		ECR_Overlap
-	);
+	);*/
 
+	// 自分のクラスでOnAttackHitboxBeginOvelapを読んじゃう
+	AttackHitbox->OnComponentBeginOverlap.AddDynamic(
+		this,
+		&AAFighterCharacter::OnAttackHitboxBeginOvelap
+	);
 	AttackHitbox->SetGenerateOverlapEvents(true);
 
-
 	// 被弾判定
-	Hurtbox = CreateDefaultSubobject<UBoxComponent>(
-		TEXT("Hurtbox")
-	);
+	Hurtbox = CreateDefaultSubobject<UBoxComponent>(TEXT("Hurtbox"));
 
 	Hurtbox->SetupAttachment(GetRootComponent());
 	Hurtbox->SetBoxExtent(FVector(40.f, 30.f, 80.f));
 
 	Hurtbox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	/*
 	Hurtbox->SetCollisionObjectType(ECC_GameTraceChannel2);
 	Hurtbox->SetCollisionResponseToAllChannels(ECR_Ignore);
 
 	Hurtbox->SetCollisionResponseToChannel(
 		ECC_GameTraceChannel1,
 		ECR_Overlap
-	);
+	);*/
 
+	// 自分のクラスでOnAttackHitboxBeginOvelapを読んじゃう
+	Hurtbox->OnComponentBeginOverlap.AddDynamic(
+		this,
+		&AAFighterCharacter::OnAttackHitboxBeginOvelap
+	);
 	Hurtbox->SetGenerateOverlapEvents(true);
 }
 
@@ -69,37 +75,51 @@ AAFighterCharacter::AAFighterCharacter()
 void AAFighterCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
 
-	UE_LOG(LogTemp, Warning, TEXT("Attack ObjectType: %d"),
-		AttackHitbox->GetCollisionObjectType());
+	SetActorTickEnabled(true);
 
-	UE_LOG(LogTemp, Warning, TEXT("Hurtbox ObjectType: %d"),
-		Hurtbox->GetCollisionObjectType());
+	DrawDebugBox(
+		GetWorld(),
+		AttackHitbox->GetComponentLocation(),
+		AttackHitbox->GetScaledBoxExtent(),
+		AttackHitbox->GetComponentQuat(),
+		FColor::Red,
+		true,
+		3.f,
+		0,
+		2.f
+	);
 
-	UE_LOG(LogTemp, Warning, TEXT("Attack -> Hurt Response: %d"),
-		AttackHitbox->GetCollisionResponseToChannel(ECC_GameTraceChannel2));
+	DrawDebugBox(
+		GetWorld(),
+		Hurtbox->GetComponentLocation(),
+		Hurtbox->GetScaledBoxExtent(),
+		Hurtbox->GetComponentQuat(),
+		FColor::Blue,
+		true,
+		3.f,
+		0,
+		2.f
+	);
 
-	UE_LOG(LogTemp, Warning, TEXT("Hurt -> Attack Response: %d"),
-		Hurtbox->GetCollisionResponseToChannel(ECC_GameTraceChannel1));
-
-	UE_LOG(LogTemp, Warning, TEXT("Attack Collision Enabled: %d"),
-		AttackHitbox->GetCollisionEnabled());
-
-	UE_LOG(LogTemp, Warning, TEXT("Hurt Collision Enabled: %d"),
-		Hurtbox->GetCollisionEnabled());
+	AttackHitbox->UpdateOverlaps();
+	Hurtbox->UpdateOverlaps();
 }
 
 void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlappedComponent, AActor* pOtherActor, UPrimitiveComponent* pOtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	UE_LOG(LogTemp, Warning, TEXT("呼ばれたあああああ"));
-	if (!pOtherActor || pOtherActor == this)
+	if (!pOtherActor)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("自分じゃないよおおおおおお"));
+		//UE_LOG(LogTemp, Warning, TEXT("当たった相手にアクターがない"));
+		return;
+	}
+	if (pOtherActor == this)
+	{
+		//UE_LOG(LogTemp, Warning, TEXT("自分自身のアクターに当たったよ"));
 		return;  // 他のアクターがない、または他のアクターが自分である！
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("OtherActor Name: %s"),
+	/*UE_LOG(LogTemp, Warning, TEXT("OtherActor Name: %s"),
 		*pOtherActor->GetName());
 
 	UE_LOG(LogTemp, Warning, TEXT("OtherActor Class: %s"),
@@ -111,19 +131,19 @@ void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlap
 	UE_LOG(LogTemp, Warning, TEXT("OtherComp Owner: %s"),
 		pOtherComp && pOtherComp->GetOwner()
 		? *pOtherComp->GetOwner()->GetName()
-		: TEXT("nullptr"));
+		: TEXT("nullptr"));*/
 
 	AAFighterCharacter* pEnemy = Cast<AAFighterCharacter>(pOtherActor);
 
 	if (!pEnemy)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("敵が見つからないよおおおお"));
+		//UE_LOG(LogTemp, Warning, TEXT("敵が見つからないよおおおお"));
 		return;  // 敵が見つからない！
 	}
 
 	if (pOtherComp != pEnemy->Hurtbox)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("コンポーネント所有者が不一致"));
+		//UE_LOG(LogTemp, Warning, TEXT("コンポーネント所有者が不一致"));
 		return;  // 当たり判定のコンポーネント所有者が不一致！！
 	}
 
@@ -155,6 +175,31 @@ void AAFighterCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	// 攻撃判定
+	DrawDebugBox(
+		GetWorld(),
+		AttackHitbox->GetComponentLocation(),
+		AttackHitbox->GetScaledBoxExtent(),
+		AttackHitbox->GetComponentQuat(),
+		FColor::Magenta,
+		false,
+		0.f,
+		0,
+		2.f
+	);
+
+	// 被弾判定
+	DrawDebugBox(
+		GetWorld(),
+		Hurtbox->GetComponentLocation(),
+		Hurtbox->GetScaledBoxExtent(),
+		Hurtbox->GetComponentQuat(),
+		FColor::Cyan,
+		false,
+		0.f,
+		0,
+		2.f
+	);
 }
 
 // Called to bind functionality to input
