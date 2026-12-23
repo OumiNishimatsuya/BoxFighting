@@ -2,22 +2,45 @@
 
 #include "BoxFighting2HUD.h"
 #include "Blueprint/UserWidget.h"
+#include "Kismet/GameplayStatics.h"
+#include "Blueprint/WidgetBlueprintLibrary.h"
 
 void ABoxFighting2HUD::BeginPlay()
 {
-	Super::BeginPlay();
+	// WidgetBlueprintのClassを取得する
+	FString Path = TEXT("/Game/LevelPlay/WBP_HUD.WBP_HUD_C");
+	TSubclassOf<UUserWidget> WidgetClass = TSoftClassPtr<UUserWidget>(FSoftObjectPath(*Path)).LoadSynchronous();
 
-	if (!HUDWidgetClass)
+	// PlayerControllerを取得する
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+
+	// WidgetClassとPlayerControllerが取得できたか判定する
+	if (WidgetClass && PlayerController)
 	{
-		return;
+		// Widgetを作成する
+		UUserWidget* UserWidget = UWidgetBlueprintLibrary::Create(GetWorld(), WidgetClass, PlayerController);
+
+		// Viewportに追加する
+		UserWidget->AddToViewport(0);
+
+		// MouseCursorを表示する
+		UWidgetBlueprintLibrary::SetInputMode_GameAndUIEx(PlayerController, UserWidget, EMouseLockMode::DoNotLock, true, false);
+		PlayerController->SetShowMouseCursor(true);
 	}
 
-	HUDWidget = CreateWidget<UUserWidget>(GetOwningPlayerController(),HUDWidgetClass);
+	//Super::BeginPlay();
 
-	if (HUDWidget)
-	{
-		HUDWidget->AddToViewport();
-	}
+	//if (!HUDWidgetClass)
+	//{
+	//	return;
+	//}
+
+	//HUDWidget = CreateWidget<UUserWidget>(GetOwningPlayerController(),HUDWidgetClass);
+
+	//if (HUDWidget)
+	//{
+	//	HUDWidget->AddToViewport();
+	//}
 }
 
 

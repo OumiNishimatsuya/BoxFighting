@@ -16,11 +16,11 @@ class BOXFIGHTING2_API ABoxFighting2HUD : public AHUD
 protected:
 	virtual void BeginPlay() override;
 
-	// HUDのBlueprintで表示するWidget Blueprintを指定
-	UPROPERTY(EditDefaultsOnly, Category = "UI")
-	TSubclassOf<UUserWidget> HUDWidgetClass;
+	//// HUDのBlueprintで表示するWidget Blueprintを指定
+	//UPROPERTY(EditDefaultsOnly, Category = "UI")
+	//TSubclassOf<UUserWidget> HUDWidgetClass;
 private:
-	// HUDのWidgetインスタンス
-	UPROPERTY()
-	TObjectPtr<UUserWidget> HUDWidget;
+	//// HUDのWidgetインスタンス
+	//UPROPERTY()
+	//TObjectPtr<UUserWidget> HUDWidget;
 };
