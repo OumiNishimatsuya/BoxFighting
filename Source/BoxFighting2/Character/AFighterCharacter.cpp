@@ -160,7 +160,7 @@ void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlap
 
 void AAFighterCharacter::Move(const FVector2D& Input)
 {
-	AddMovementInput(GetActorRightVector(), Input.X);
+	AddMovementInput(GetActorForwardVector(), Input.X);
 }
 
 void AAFighterCharacter::JumpStart()
