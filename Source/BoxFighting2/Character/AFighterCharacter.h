@@ -8,6 +8,7 @@
 
 class UFighterCombatComponent;
 class UBoxComponent;
+class UFighterHealthComponent;
 
 #include "AFighterCharacter.generated.h"
 
@@ -61,4 +62,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
 	TObjectPtr<UBoxComponent> Hurtbox;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UFighterHealthComponent> HealthComponent;
 };

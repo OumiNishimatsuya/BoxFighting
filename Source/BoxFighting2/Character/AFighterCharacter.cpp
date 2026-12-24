@@ -5,6 +5,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/FighterCombatComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/FighterHealthComponent.h"
 #include "DrawDebugHelpers.h"
 
 // Sets default values
@@ -26,6 +27,7 @@ AAFighterCharacter::AAFighterCharacter()
 	// コンバットコンポ―ネントを追加
 	CombatComponent = CreateDefaultSubobject<UFighterCombatComponent>(TEXT("CombatComponent"));
 
+	HealthComponent = CreateDefaultSubobject<UFighterHealthComponent>(TEXT("HealthComponent"));
 	// 攻撃判定
 	AttackHitbox = CreateDefaultSubobject<UBoxComponent>(TEXT("AttackHitbox"));
 
@@ -155,6 +157,12 @@ void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlap
 	if (CombatComponent && CombatComponent->RegisterHit(pEnemy))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("こうげきがめいちゅうした!!"));
+		const int32 Damage = CombatComponent->GetCurrentAttackDamage();
+
+		if (pEnemy->HealthComponent)
+		{
+			pEnemy->HealthComponent->ApplyDamage(Damage);
+		}
 	}
 }
 

@@ -68,6 +68,8 @@ void UFighterCombatComponent::Attack(EAttackType Type)
 		pAttackData->StartupFrames,
 		pAttackData->ActiveFrames,
 		pAttackData->RecoveryFrames);
+
+	CurrentAttackData = pAttackData;
 }
 
 void UFighterCombatComponent::EnabledHitBox()
@@ -122,6 +124,16 @@ UBoxComponent* UFighterCombatComponent::GetOwnerHitbox() const
 	}
 
 	return pCharacter->AttackHitbox;
+}
+
+int32 UFighterCombatComponent::GetCurrentAttackDamage() const
+{
+	if (!CurrentAttackData)
+	{
+		return 0;
+	}
+
+	return CurrentAttackData->Damage;
 }
 
 // Called every frame

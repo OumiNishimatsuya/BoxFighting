@@ -1,34 +1,39 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 
 #include "Character/Components/FighterHealthComponent.h"
 
-// Sets default values for this component's properties
 UFighterHealthComponent::UFighterHealthComponent()
 {
-	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
-	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
-
-	// ...
+    PrimaryComponentTick.bCanEverTick = false;
 }
 
-
-// Called when the game starts
 void UFighterHealthComponent::BeginPlay()
 {
-	Super::BeginPlay();
+    Super::BeginPlay();
 
-	// ...
-	
+    CurrentHealth = MaxHealth;
+
+    OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
 }
 
-
-// Called every frame
-void UFighterHealthComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UFighterHealthComponent::ApplyDamage(float Damage)
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+    if (Damage <= 0.f || IsDead())
+    {
+        return;
+    }
 
-	// ...
+    CurrentHealth = FMath::Clamp(
+        CurrentHealth - Damage,
+        0.f,
+        MaxHealth
+    );
+
+    UE_LOG(LogTemp, Warning, TEXT("HP: %f / %f"), CurrentHealth, MaxHealth);
+
+    OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
+
+    if (IsDead())
+    {
+        UE_LOG(LogTemp, Warning, TEXT("KO!!"));
+    }
 }
-

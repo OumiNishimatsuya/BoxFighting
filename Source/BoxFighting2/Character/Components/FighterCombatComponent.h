@@ -42,6 +42,11 @@ private:
 	/// @return 
 	UBoxComponent* GetOwnerHitbox() const;
 
+public:
+	/// @brief 現在の攻撃ダメージ値を取得する
+	/// @return 
+	int32 GetCurrentAttackDamage() const;
+
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
@@ -57,4 +62,8 @@ public:
 private:
 	FTimerHandle StartupTimerHandle{};
 	FTimerHandle ActionTimerHandle{};
+
+	/// @brief 現在実行中の攻撃データ
+	UPROPERTY()
+	TObjectPtr<UFighterAttackData> CurrentAttackData = nullptr;
 };
