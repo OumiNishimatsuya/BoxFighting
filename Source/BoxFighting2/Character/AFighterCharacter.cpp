@@ -78,7 +78,7 @@ void AAFighterCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	//SetActorTickEnabled(true);
+	SetActorTickEnabled(true);
 
 	DrawDebugBox(
 		GetWorld(),
@@ -114,7 +114,7 @@ void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlap
 {
 	if (!pOtherActor)
 	{
-		//UE_LOG(LogTemp, Warning, TEXT("当たった相手にアクターがない"));
+		UE_LOG(LogTemp, Warning, TEXT("当たった相手にアクターがない"));
 		return;
 	}
 	if (pOtherActor == this)
