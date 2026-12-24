@@ -10,6 +10,8 @@
 // Sets default values
 AAFighterCharacter::AAFighterCharacter()
 {
+	PrimaryActorTick.bCanEverTick = true;
+
 	// キャラの移動設定
 	GetCharacterMovement()->MaxWalkSpeed = 600.0f;
 	// ジャンプ設定
@@ -76,7 +78,7 @@ void AAFighterCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	SetActorTickEnabled(true);
+	//SetActorTickEnabled(true);
 
 	DrawDebugBox(
 		GetWorld(),
@@ -104,6 +106,8 @@ void AAFighterCharacter::BeginPlay()
 
 	AttackHitbox->UpdateOverlaps();
 	Hurtbox->UpdateOverlaps();
+
+	//BodyIn
 }
 
 void AAFighterCharacter::OnAttackHitboxBeginOvelap(UPrimitiveComponent* pOverlappedComponent, AActor* pOtherActor, UPrimitiveComponent* pOtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
